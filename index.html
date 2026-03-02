@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turjoy | Colorwave Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress"><span id="scroll-progress-bar"></span></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <div class="noise"></div>
+  <div class="bg-blob blob-a"></div>
+  <div class="bg-blob blob-b"></div>
+  <div class="bg-blob blob-c"></div>
+
+  <header class="topbar">
+    <a class="logo" href="#home">TURJOY</a>
+    <nav class="nav">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <div class="theme-switch" id="theme-switch">
+        <button class="theme-btn active" data-theme="neon" type="button">Neon</button>
+        <button class="theme-btn" data-theme="sunset" type="button">Sunset</button>
+        <button class="theme-btn" data-theme="mint" type="button">Mint</button>
+      </div>
+      <div class="top-photo-frame" title="Profile photo">
+        <img class="profile-photo" id="top-photo" src="./profile.jpg" alt="Profile photo of Turjoy" />
+      </div>
+      <button id="change-photo-btn" class="change-photo-btn" type="button">Change Photo</button>
+      <input id="photo-input" type="file" accept="image/*" hidden />
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Lycee Student | Python Developer | Youth Ambassador</p>
+        <h1>
+          A colorful portfolio with
+          <span>clear logic + creative energy</span>
+        </h1>
+        <p class="lead">
+          Building practical software as a
+          <strong id="dynamic-role">creative developer</strong>
+          and using tech for social impact.
+        </p>
+        <div class="hero-tags">
+          <span>France</span>
+          <span>Bangladeshi</span>
+          <span>FLE Student</span>
+          <span>UNICEF</span>
+        </div>
+        <div class="auto-badges">
+          <span id="auto-theme-status">Theme: Manual</span>
+          <span id="live-clock">Time: --:--:--</span>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img class="profile-photo" id="hero-photo" src="./profile.jpg" alt="Profile photo of Turjoy" />
+        <div class="hero-stat one">
+          <strong>Consistent</strong>
+          <small>Daily learner mindset</small>
+        </div>
+        <div class="hero-stat two">
+          <strong>Curious</strong>
+          <small>Fast with new tools</small>
+        </div>
+        <div class="hero-stat three">
+          <strong>Creative</strong>
+          <small>Builds with style</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="about">
+      <h2>About</h2>
+      <p class="card">
+        I am a final-year high school student in France, focused on computer science,
+        programming, and problem-solving. I started coding in 2020, grew through NSI,
+        data projects, and 42 bootcamp prep, and now build useful tools with Python and web tech.
+        Outside school, I volunteer, lead UNICEF activities, and create cinematic content.
+      </p>
+    </section>
+
+    <section class="section reveal" id="studio">
+      <div class="section-head">
+        <h2>Live Studio</h2>
+        <p>Automated creative elements running in real-time.</p>
+      </div>
+      <div class="studio-grid">
+        <article class="studio-card">
+          <p class="studio-eyebrow">Project Spotlight</p>
+          <h3 id="spotlight-title">Loading...</h3>
+          <p id="spotlight-text" class="muted-line"></p>
+          <p id="spotlight-tech" class="muted-line"></p>
+          <div class="studio-actions">
+            <a id="spotlight-open" href="#" target="_blank" rel="noreferrer">Open Spotlight</a>
+            <button id="auto-theme-toggle" type="button">Start Auto Theme</button>
+          </div>
+        </article>
+        <article class="studio-card">
+          <p class="studio-eyebrow">Creative Feed</p>
+          <p id="creative-feed" class="feed-line">Booting ideas...</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Filter and explore selected work.</p>
+      </div>
+      <div class="project-controls">
+        <input id="project-search" type="text" placeholder="Search by name or description..." />
+        <div class="project-view-tabs">
+          <button class="view-tab active" data-view="grid" type="button">Grid</button>
+          <button class="view-tab" data-view="focus" type="button">Focus</button>
+        </div>
+        <div id="project-tags" class="chips"></div>
+      </div>
+      <div id="project-grid" class="project-grid"></div>
+    </section>
+
+    <section class="section reveal" id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Self-assessed levels from practical usage.</p>
+      </div>
+      <div id="skills-wrap" class="skills-wrap"></div>
+    </section>
+
+    <section class="section reveal" id="timeline">
+      <div class="section-head">
+        <h2>Timeline</h2>
+        <p>A quick snapshot of the learning journey.</p>
+      </div>
+      <div id="timeline-wrap" class="timeline"></div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Send a message directly from this page.</p>
+      </div>
+      <form class="card contact-form" id="contact-form">
+        <input type="text" id="name" placeholder="Your name" required />
+        <input type="email" id="email" placeholder="Your email" required />
+        <textarea id="message" placeholder="Your message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="contact-note" class="contact-note"></p>
+    </section>
+  </main>
+
+  <footer>
+    <span id="updated-at"></span>
+  </footer>
+
+  <dialog id="project-modal" class="project-modal">
+    <article class="project-modal-card">
+      <button id="close-modal" class="close-modal" type="button" aria-label="Close">x</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-meta" class="modal-meta"></p>
+      <p id="modal-description"></p>
+      <p id="modal-impact" class="modal-impact"></p>
+      <div id="modal-tags" class="project-tags"></div>
+      <a id="modal-link" target="_blank" rel="noreferrer">Open project</a>
+    </article>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
